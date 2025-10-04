@@ -4,17 +4,23 @@
 // - Cors ->       Para habilitar la comunicación entre el services y front
 // - Nodemon ->    Para reiniciar el servidor automáticamente cuando se hacen cambios en el código
 // - Path ->       Para manejar las rutas de la aplicación
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
+const express = require( 'express' );
+const cors = require( 'cors' );
+const path = require( 'path' );
 
 const PORT = 4000;
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.use( cors() );
+app.use( express.json() );
+
+app.get( '/status' , ( req , resp ) => {
+    resp.json({
+        status: `Greetings from Node.js ${new Date().toLocaleString()}`
+    })
+})
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log( `Server is running on port ${PORT}` );
 });
