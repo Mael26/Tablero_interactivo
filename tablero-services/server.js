@@ -21,6 +21,11 @@ app.get( '/status' , ( req , resp ) => {
     })
 })
 
+
+app.get( '/tablero' , ( req , resp ) => {
+    resp.sendFile( path.join( __dirname , 'tablero.html' ) );
+});
+
 app.listen(PORT, () => {
     console.log( `Server is running on port ${PORT}` );
 });
